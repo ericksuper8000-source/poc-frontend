@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>¿En qué pod caigo?</title>
+<style>
+  body{font-family:system-ui;background:#0b0f0c;color:#e8f5ec;margin:40px}
+  h1{font-size:56px;margin:0;color:#3ddc84} table{border-collapse:collapse;margin-top:24px}
+  td,th{padding:6px 14px;border-bottom:1px solid #234} .actual{background:#143d24}
+  .bar{height:10px;background:#3ddc84}
+</style></head><body>
+<p>Concursante</p><h1 id="nombre">…</h1>
+<p>Te respondió: <b id="pod"></b> en <b id="nodo"></b> (versión <b id="ver"></b>)</p>
+<p>Requests: <b id="ok">0</b> · Errores: <b id="err">0</b></p>
+<table><thead><tr><th>Pod</th><th>Nodo</th><th>Atendidos</th><th></th></tr></thead><tbody id="pods"></tbody></table>
+<script>
+  let ok = 0, err = 0;
+  const $ = id => document.getElementById(id);
+  async function tick() {
+    try {
+      const r = await fetch('/api/info', { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json(); ok++;
+      $('nombre').textContent = d.participante; $('pod').textContent = d.pod;
+      $('nodo').textContent = d.nodo; $('ver').textContent = d.version;
+      const max = Math.max(...d.pods.map(p => +p.total), 1);
+      $('pods').replaceChildren(...d.pods.map(p => {
+        const tr = document.createElement('tr'); if (p.pod === d.pod) tr.className = 'actual';
+        [p.pod, p.nodo, p.total].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+        const td = document.createElement('td'), bar = document.createElement('div');
+        bar.className = 'bar'; bar.style.width = (200 * p.total / max) + 'px'; td.append(bar); tr.append(td);
+        return tr;
+      }));
+    } catch (e) { err++; }
+    $('ok').textContent = ok; $('err').textContent = err;
+  }
+  setInterval(tick, 300);
+</script></body></html>
