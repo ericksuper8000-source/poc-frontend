@@ -2,11 +2,13 @@
 <html lang="es"><head><meta charset="utf-8"><title>¿En qué pod caigo?</title>
 <style>
   body{font-family:system-ui;background:#0b0f0c;color:#e8f5ec;margin:40px}
-  h1{font-size:56px;margin:0;color:#ffb703} table{border-collapse:collapse;margin-top:24px}
+  h1{font-size:56px;margin:0;color:#00d1ff} table{border-collapse:collapse;margin-top:24px}
+  .release{color:#8fe3ff;font-weight:600;letter-spacing:.04em}
   td,th{padding:6px 14px;border-bottom:1px solid #234} .actual{background:#143d24}
   .bar{height:10px;background:#3ddc84}
 </style></head><body>
 <p>Concursante</p><h1 id="nombre">…</h1>
+<p class="release">Release 3 · CI por tag</p>
 <p>Te respondió: <b id="pod"></b> en <b id="nodo"></b> (versión <b id="ver"></b>)</p>
 <p>Requests: <b id="ok">0</b> · Errores: <b id="err">0</b></p>
 <table><thead><tr><th>Pod</th><th>Nodo</th><th>Atendidos</th><th></th></tr></thead><tbody id="pods"></tbody></table>
